@@ -9,7 +9,6 @@ class Database {
     private $pass = '';
     private $dbname = 'secure_login';
     
-    // Make constructor private to enforce singleton
     private function __construct() {
         try {
             $this->conn = new PDO(
@@ -36,11 +35,8 @@ class Database {
     
     // Prevent cloning of the instance
     private function __clone() {}
-
+    
     // Prevent unserialization of the instance
-    // __wakeup must be public in PHP; throw to prevent usage
-    public function __wakeup() {
-        throw new \Exception('Cannot unserialize singleton');
-    }
+    public function __wakeup() {}
 }
 ?>
